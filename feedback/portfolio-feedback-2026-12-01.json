@@ -1,0 +1,204 @@
+{
+  "site": "https://balis199.github.io",
+  "exportedAt": "2026-12-01T19:58:16.770Z",
+  "entries": [
+    {
+      "id": "1796154227156-9pxfu",
+      "ts": "2026-12-01T19:43:47.156Z",
+      "page": "index.html",
+      "selector": "body.feedback-mode > main.main > section.hero:nth-of-type(1) > p.hero-bio.reveal:nth-of-type(3)",
+      "element": {
+        "tag": "p",
+        "id": null,
+        "classes": [
+          "hero-bio",
+          "reveal",
+          "visible"
+        ],
+        "text": "MSc Data Science student at the University of Amsterdam, with roots in architect"
+      },
+      "x": 787,
+      "y": 431,
+      "note": "Revise the data part, also include AI/automation work from forward and my masters + I am a surfcoach in scheveningen, zandvoort and the wavepool in rotterdam"
+    },
+    {
+      "id": "1796154291475-jerhd",
+      "ts": "2026-12-01T19:44:51.475Z",
+      "page": "index.html",
+      "selector": "body.feedback-mode > main.main > section.section:nth-of-type(3) > ul.facts.reveal > li:nth-of-type(3)",
+      "element": {
+        "tag": "li",
+        "id": null,
+        "classes": [],
+        "text": "Python developer at KNLTB, 3D motion research at USPC Eindhoven"
+      },
+      "x": 831,
+      "y": 467,
+      "note": "Not super accurate, those are just my internships, mention them like it, also mention my other experience: TA at thuas and ai/automation engineer at FORWARD.one"
+    },
+    {
+      "id": "1796154447638-4nldy",
+      "ts": "2026-12-01T19:47:27.639Z",
+      "page": "projects.html",
+      "selector": "div#project-grid",
+      "element": {
+        "tag": "div",
+        "id": "project-grid",
+        "classes": [
+          "card-grid"
+        ],
+        "text": "UA-MM-fusion UAV detection MSc thesis on uncertainty-aware multimodal fusion for"
+      },
+      "x": 988,
+      "y": 241,
+      "note": "Turn these into highlights (so the image with a short description and the tags) but make them clickable that refers to a page about the project (that we will fill with actual details and pictures)"
+    },
+    {
+      "id": "1796154518271-rvcwe",
+      "ts": "2026-12-01T19:48:38.271Z",
+      "page": "projects.html",
+      "selector": "body.feedback-mode > main.main > footer.footer > span:nth-of-type(1)",
+      "element": {
+        "tag": "span",
+        "id": null,
+        "classes": [],
+        "text": "MS. | built with vanilla HTML/CSS/JS"
+      },
+      "x": 504,
+      "y": 612,
+      "note": "you can credit yourself (mistral) here too, built with vanilla html/css/js doesnt really matter"
+    },
+    {
+      "id": "1796154627352-s9r1p",
+      "ts": "2026-12-01T19:50:27.352Z",
+      "page": "about.html",
+      "selector": "body.feedback-mode > main.main > section.section:nth-of-type(1) > div.bio.reveal > p:nth-of-type(1)",
+      "element": {
+        "tag": "p",
+        "id": null,
+        "classes": [],
+        "text": "I started at TU Delft, where I did a BSc in Architecture and the built environme"
+      },
+      "x": 533,
+      "y": 179,
+      "note": "The actual main takeaway from the architecture bachelor is that I developed a human centered design thinking, which helps in every project and also in stakeholder management (make it something nice)"
+    },
+    {
+      "id": "1796154727037-svqt5",
+      "ts": "2026-12-01T19:52:07.037Z",
+      "page": "about.html",
+      "selector": "body.feedback-mode > main.main > section.section:nth-of-type(1) > div.bio.reveal > p:nth-of-type(3)",
+      "element": {
+        "tag": "p",
+        "id": null,
+        "classes": [],
+        "text": "Alongside my studies I have been an independent surf coach in Scheveningen since"
+      },
+      "x": 671,
+      "y": 408,
+      "note": "this should be before the movement sciences one, as it was one of the reasons I actually switched to that study (I was a very analytical surfcoach, including video coaching)"
+    },
+    {
+      "id": "1796154738832-dwas6",
+      "ts": "2026-12-01T19:52:18.832Z",
+      "page": "about.html",
+      "selector": "body.feedback-mode > main.main > section.section:nth-of-type(1) > div.bio.reveal > p:nth-of-type(2)",
+      "element": {
+        "tag": "p",
+        "id": null,
+        "classes": [],
+        "text": "That curiosity led me to a BSc in Human Movement Sciences at THUAS in The Hague,"
+      },
+      "x": 707,
+      "y": 313,
+      "note": "A short mention of the other projects is nice here too"
+    },
+    {
+      "id": "1796154789683-ajdfs",
+      "ts": "2026-12-01T19:53:09.683Z",
+      "page": "about.html",
+      "selector": "body.feedback-mode > main.main > section.section:nth-of-type(1) > div.bio.reveal > p:nth-of-type(4)",
+      "element": {
+        "tag": "p",
+        "id": null,
+        "classes": [],
+        "text": "Today I am an MSc Data Science student at the University of Amsterdam, combining"
+      },
+      "x": 646,
+      "y": 395,
+      "note": "Not RGB-T anymore, now switched to RGB, radar, lidar and sound. The internships are part of the human movement sciences studies"
+    },
+    {
+      "id": "1796154807454-kizpd",
+      "ts": "2026-12-01T19:53:27.454Z",
+      "page": "about.html",
+      "selector": "body.feedback-mode > main.main > section.section:nth-of-type(2) > ul.timeline > li.reveal.visible:nth-of-type(1)",
+      "element": {
+        "tag": "li",
+        "id": null,
+        "classes": [
+          "reveal",
+          "visible"
+        ],
+        "text": "Sep 2024 - present Python Developer KNLTB, Amstelveen Building intensitydata, a "
+      },
+      "x": 272,
+      "y": 321,
+      "note": "this is not accurate, was a short internship"
+    },
+    {
+      "id": "1796154856064-tp4ev",
+      "ts": "2026-12-01T19:54:16.064Z",
+      "page": "about.html",
+      "selector": "body.feedback-mode > main.main > section.section:nth-of-type(2) > h2.section-title.reveal",
+      "element": {
+        "tag": "h2",
+        "id": null,
+        "classes": [
+          "section-title",
+          "reveal",
+          "visible"
+        ],
+        "text": "02Experience"
+      },
+      "x": 368,
+      "y": 212,
+      "note": "Missing my forward.one job that I currently have, also independent surfcoach is also current so should be on top (order on when the experience ended, not started)"
+    },
+    {
+      "id": "1796154958369-nlowi",
+      "ts": "2026-12-01T19:55:58.369Z",
+      "page": "contact.html",
+      "selector": "body.feedback-mode > main.main > header.page-head > p.reveal.visible",
+      "element": {
+        "tag": "p",
+        "id": null,
+        "classes": [
+          "reveal",
+          "visible"
+        ],
+        "text": "I am open to thesis and internship collaborations, freelance data work, and anyt"
+      },
+      "x": 716,
+      "y": 215,
+      "note": "Actually open to full time roles, especially within companies that combine sensors and AI or high profile (agentic) AI companies. With the caveat that I'm still finishing my masters thesis"
+    },
+    {
+      "id": "1796154976519-ody0k",
+      "ts": "2026-12-01T19:56:16.519Z",
+      "page": "contact.html",
+      "selector": "body.feedback-mode > main.main > section.section > div.contact-cards > a.contact-card.reveal:nth-of-type(1) > div.contact-value:nth-of-type(2)",
+      "element": {
+        "tag": "div",
+        "id": null,
+        "classes": [
+          "contact-value"
+        ],
+        "text": "schuddeboom@hotmail.nl"
+      },
+      "x": 384,
+      "y": 405,
+      "note": "one line, make it a mailto: link"
+    }
+  ]
+}
