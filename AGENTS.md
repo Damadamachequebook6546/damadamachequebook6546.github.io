@@ -16,8 +16,12 @@ repo and does not apply here.
   `assets/js/feedback.js`, `assets/js/main.js`.
 - All styling in `assets/css/style.css`; behavior split over
   `assets/js/main.js` (theme, nav, scroll reveals, project filter, hero
-  canvas/typing) and `assets/js/feedback.js` (feedback overlay); images in
-  `assets/img/`.
+  canvas/typing, service worker registration) and `assets/js/feedback.js`
+  (feedback overlay); images in `assets/img/`.
+- `sw.js` in the repo root is the service worker (scope `/`): network-first
+  for same-origin GETs, so pushed changes show up on the next load instead of
+  after the Pages cache (max-age=600) expires. Keep it at the root and keep
+  it network-first; bump the `CACHE` name in it when changing caching rules.
 - `feedback/` holds collected feedback: `pending.json` (pushed by feedback
   mode) and manual exports (`portfolio-feedback-YYYY-MM-DD.json`).
 - On mobile the left nav collapses into a top bar with a hamburger toggle.

@@ -16,12 +16,14 @@ toggle (persisted in localStorage).
 │                         scaffolded with summary + thumbnail, to be filled with details and pictures
 ├── about.html            bio, experience timeline, education, skills
 ├── contact.html          email, GitHub, LinkedIn
-├── feedback/             saved feedback exports (JSON) from feedback mode, input for the next iteration
+├── sw.js                 service worker: network-first for same-origin GETs, so a push shows up
+│                         on the next load instead of after the Pages cache (max-age=600) expires
+├── feedback/             collected feedback (pending.json pushed by feedback mode, manual exports)
 ├── assets/
 │   ├── css/style.css         design tokens (CSS custom properties) + all component styles
 │   ├── js/feedback-config.js SINGLE on/off switch for the feedback system (enabled: true/false)
 │   ├── js/feedback.js        feedback overlay (only runs when the config enables it)
-│   ├── js/main.js            theme toggle, mobile nav, scroll reveals, project filter, hero canvas/typing
+│   ├── js/main.js            theme toggle, mobile nav, scroll reveals, project filter, hero canvas/typing, SW registration
 │   └── img/                  favicon, per-project SVG thumbnails, og-image
 ├── PLAN.md               content plan and open items
 └── README.md             this file
@@ -89,6 +91,11 @@ deploying is just:
 ```
 git add -A && git commit -m "Update site" && git push
 ```
+
+`sw.js` (registered in `main.js`) makes browsers revalidate same-origin
+requests on every load, so the pushed version appears on the next page load
+without a hard refresh. The worker script itself may take up to ~10 minutes
+to update (Pages cache), after that all loads are network-first.
 
 A custom domain later only needs a `CNAME` file at the repo root plus a DNS
 record.

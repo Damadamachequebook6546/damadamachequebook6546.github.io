@@ -25,11 +25,12 @@ Portfolio/
 ├── project-*.html        one detail page per project (uav, surf, knltb, bmx, aml, abm)
 ├── about.html            bio, experience timeline, education, skills
 ├── contact.html          email, GitHub, LinkedIn
+├── sw.js                 service worker: network-first, deploys show on next load (no cache wait)
 ├── assets/
 │   ├── css/style.css         design tokens (CSS custom properties), dark/light themes, responsive
 │   ├── js/feedback-config.js single on/off switch for the feedback system
 │   ├── js/feedback.js        feedback overlay (annotate elements, save to repo / send as issue)
-│   ├── js/main.js            nav, theme toggle, scroll reveals, project filter, hero canvas/typing
+│   ├── js/main.js            nav, theme toggle, scroll reveals, project filter, hero canvas/typing, SW registration
 │   └── img/                  favicon, per-project SVG thumbnails, og-image
 ├── feedback/             collected feedback (pending.json pushed by feedback mode, manual exports)
 ├── PLAN.md               this file
@@ -88,7 +89,8 @@ Portfolio/
 1. Done: repo created, Pages serves main/root automatically at
    `https://balis199.github.io`
 2. Iterate: preview with `python -m http.server`, then `git push origin main`
-   (Pages rebuilds on every push)
+   (Pages rebuilds on every push; the service worker makes the new version
+   show up on the next page load, no hard refresh needed)
 3. Custom domain later: add `CNAME` + point DNS, no restructure needed
 
 ## Open items

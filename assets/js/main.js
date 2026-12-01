@@ -95,6 +95,7 @@ if (taglineEl) {
 const heroCanvas = document.getElementById("hero-canvas");
 if (heroCanvas && !prefersReducedMotion) {
   const ctx = heroCanvas.getContext("2d");
+  if (ctx) {
   const blobs = [
     { x: 0.22, y: 0.28, r: 0.5, c: "204,255,0", speed: 0.00045 },
     { x: 0.82, y: 0.72, r: 0.55, c: "96,120,255", speed: 0.00032 },
@@ -129,6 +130,7 @@ if (heroCanvas && !prefersReducedMotion) {
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
+  }
 }
 
 // Project filter on projects.html
@@ -152,3 +154,12 @@ if (filterButtons.length > 0) {
 // Footer year
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+// Service worker: network-first so deploys show up immediately instead of
+// waiting out the Pages cache (max-age=600). Registered from main.js; the
+// worker itself lives at sw.js in the repo root for full scope.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
