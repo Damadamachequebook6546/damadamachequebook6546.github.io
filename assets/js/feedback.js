@@ -2,9 +2,9 @@
 // Active only when window.FEEDBACK_CONFIG.enabled is true (see
 // assets/js/feedback-config.js, the single on/off switch in this repo).
 // When active, the owner can click or right-click any element to attach a
-// note. Entries are stored in localStorage with page, CSS path, element
-// snippet and coordinates, and can be exported as JSON (copy or download)
-// for the next iteration.
+// note. Entries are buffered in localStorage and can be pushed into the repo
+// with "Save to repo" (GitHub Contents API, token kept in localStorage only)
+// or sent as a prefilled GitHub issue with "Send as issue" (no token needed).
 (function () {
   "use strict";
   var config = window.FEEDBACK_CONFIG || {};
@@ -12,6 +12,8 @@
 
   var STORAGE_KEY = "ms-portfolio-feedback";
   var MODE_KEY = "ms-portfolio-feedback-mode";
+  var TOKEN_KEY = "ms-portfolio-feedback-token";
+  var API = "https://api.github.com/repos/" + (config.repo || "");
   var entries = loadEntries();
   var modeOn = false;
   var formTarget = null;
@@ -76,6 +78,33 @@
     };
   }
 
+  function b64encode(str) {
+    if (window.TextEncoder) {
+      var bytes = new TextEncoder().encode(str);
+      var bin = "";
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  function b64decode(b64) {
+    var bin = atob(String(b64).replace(/\n/g, ""));
+    if (window.TextDecoder) {
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    return decodeURIComponent(escape(bin));
+  }
+
+  function authHeaders(token) {
+    return {
+      "Authorization": "Bearer " + token,
+      "Accept": "application/vnd.github+json",
+    };
+  }
+
   // ---------- UI ----------
   var toggle = document.createElement("button");
   toggle.id = "fb-toggle";
@@ -92,11 +121,20 @@
     '<span class="fb-hint">click or right-click any element to annotate it, Esc exits</span></div>' +
     '<div id="fb-list"></div>' +
     '<div class="fb-row">' +
-    '<button type="button" class="fb-btn primary" id="fb-copy">Copy JSON</button>' +
+    '<button type="button" class="fb-btn primary" id="fb-save-repo">Save to repo</button>' +
+    '<button type="button" class="fb-btn" id="fb-issue">Send as issue</button>' +
+    '<button type="button" class="fb-btn" id="fb-copy">Copy JSON</button>' +
     '<button type="button" class="fb-btn" id="fb-download">Download</button>' +
     '<button type="button" class="fb-btn" id="fb-clear">Clear all</button>' +
     '<button type="button" class="fb-btn" id="fb-exit">Exit mode</button>' +
-    "</div>";
+    "</div>" +
+    '<div class="fb-conn" id="fb-conn"></div>' +
+    '<div class="fb-row fb-token-row">' +
+    '<input type="password" id="fb-token" placeholder="GitHub token (fine-grained, Contents write on this repo)">' +
+    '<button type="button" class="fb-btn" id="fb-connect">Connect</button>' +
+    '<button type="button" class="fb-btn" id="fb-disconnect">Disconnect</button>' +
+    "</div>" +
+    '<div class="fb-status" id="fb-status"></div>';
 
   var form = document.createElement("div");
   form.id = "fb-form";
@@ -111,6 +149,17 @@
   document.body.appendChild(toggle);
   document.body.appendChild(panel);
   document.body.appendChild(form);
+
+  function setStatus(msg) {
+    document.getElementById("fb-status").textContent = msg;
+  }
+
+  function updateConn() {
+    var has = !!localStorage.getItem(TOKEN_KEY);
+    document.getElementById("fb-conn").textContent = has
+      ? "GitHub: token connected (stored in this browser only, never in the repo)"
+      : "GitHub: not connected. Save to repo needs a token; Send as issue works without one.";
+  }
 
   // ---------- rendering ----------
   function render() {
@@ -136,7 +185,7 @@
       note.textContent = en.note;
       var meta = document.createElement("div");
       meta.className = "fb-meta";
-      meta.textContent = new Date(en.ts).toLocaleString();
+      meta.textContent = new Date(en.ts).toLocaleString() + (en.sent ? " | saved to repo" : "");
       var del = document.createElement("button");
       del.type = "button";
       del.className = "fb-del";
@@ -226,6 +275,93 @@
     document.body.removeChild(ta);
   }
 
+  // ---------- push to repo (GitHub Contents API) ----------
+  async function saveToRepo() {
+    var token = localStorage.getItem(TOKEN_KEY);
+    if (!token) {
+      setStatus("Connect a GitHub token first (below), or use Send as issue.");
+      return;
+    }
+    var unsent = entries.filter(function (e) { return !e.sent; });
+    if (!unsent.length) {
+      setStatus("Nothing new to save, all entries are already in the repo.");
+      return;
+    }
+    setStatus("Saving " + unsent.length + " entries to " + config.feedbackPath + " ...");
+    try {
+      var path = config.feedbackPath;
+      var getRes = await fetch(API + "/contents/" + path + "?ref=main", {
+        headers: authHeaders(token),
+      });
+      if (getRes.status === 401 || getRes.status === 403) {
+        throw new Error("GitHub rejected the token (" + getRes.status + "). Use a fine-grained token with Contents read+write on " + config.repo + ".");
+      }
+      var existing = null;
+      if (getRes.ok) existing = await getRes.json();
+
+      var data = { site: location.origin, updatedAt: new Date().toISOString(), entries: [] };
+      if (existing && existing.content) {
+        try {
+          var parsed = JSON.parse(b64decode(existing.content));
+          if (parsed && Array.isArray(parsed.entries)) data = parsed;
+        } catch (e) { /* start fresh if the file is not valid JSON */ }
+      }
+      data.site = location.origin;
+      data.updatedAt = new Date().toISOString();
+      data.entries = data.entries.concat(unsent);
+
+      var body = {
+        message: "feedback: add " + unsent.length + " entr" + (unsent.length === 1 ? "y" : "ies") + " from portfolio feedback mode",
+        content: b64encode(JSON.stringify(data, null, 2)),
+        branch: "main",
+      };
+      if (existing && existing.sha) body.sha = existing.sha;
+
+      var putRes = await fetch(API + "/contents/" + path, {
+        method: "PUT",
+        headers: Object.assign({ "Content-Type": "application/json" }, authHeaders(token)),
+        body: JSON.stringify(body),
+      });
+      if (!putRes.ok) {
+        var err = {};
+        try { err = await putRes.json(); } catch (e) { /* ignore */ }
+        throw new Error("Save failed (" + putRes.status + "): " + (err.message || "check token permissions"));
+      }
+      unsent.forEach(function (e) { e.sent = true; });
+      persist();
+      render();
+      applyMarks();
+      setStatus("Saved " + unsent.length + " entries to " + path + " on main (Pages will rebuild).");
+    } catch (e) {
+      setStatus(String(e.message || e));
+    }
+  }
+
+  // ---------- send as prefilled GitHub issue (no token needed) ----------
+  function sendAsIssue() {
+    if (!entries.length) {
+      setStatus("No feedback yet.");
+      return;
+    }
+    var lines = entries.map(function (en) {
+      return (
+        "### " + en.page + " | `" + en.selector + "`\n" +
+        (en.element && en.element.text ? "> " + en.element.text + "\n" : "") +
+        en.note + "\n\n" + en.ts
+      );
+    });
+    var body =
+      "Feedback collected on " + location.origin + " via the portfolio feedback mode.\n\n" +
+      lines.join("\n---\n\n");
+    var url =
+      "https://github.com/" + config.repo + "/issues/new?title=" +
+      encodeURIComponent("Portfolio feedback (" + entries.length + " entries)") +
+      "&body=" + encodeURIComponent(body) +
+      (config.issueLabel ? "&labels=" + encodeURIComponent(config.issueLabel) : "");
+    window.open(url, "_blank", "noopener");
+    setStatus("Opened a prefilled issue in a new tab; submit it on GitHub.");
+  }
+
   // ---------- events ----------
   toggle.addEventListener("click", function () {
     if (!modeOn) {
@@ -284,6 +420,7 @@
         x: lastX,
         y: lastY,
         note: note,
+        sent: false,
       });
       persist();
       render();
@@ -297,6 +434,12 @@
     form.classList.remove("open");
     formTarget = null;
   });
+
+  document.getElementById("fb-save-repo").addEventListener("click", function () {
+    saveToRepo();
+  });
+
+  document.getElementById("fb-issue").addEventListener("click", sendAsIssue);
 
   document.getElementById("fb-copy").addEventListener("click", function () {
     var btn = this;
@@ -331,6 +474,7 @@
       persist();
       render();
       applyMarks();
+      setStatus("Cleared.");
     }
   });
 
@@ -338,8 +482,34 @@
     setMode(false);
   });
 
+  document.getElementById("fb-connect").addEventListener("click", async function () {
+    var t = document.getElementById("fb-token").value.trim();
+    if (!t) {
+      setStatus("Paste a token first.");
+      return;
+    }
+    setStatus("Checking token...");
+    try {
+      var res = await fetch(API, { headers: authHeaders(t) });
+      if (!res.ok) throw new Error("Token rejected by GitHub (" + res.status + ").");
+      localStorage.setItem(TOKEN_KEY, t);
+      document.getElementById("fb-token").value = "";
+      updateConn();
+      setStatus("Connected. Save to repo commits to " + config.feedbackPath + " on main.");
+    } catch (e) {
+      setStatus(String(e.message || e));
+    }
+  });
+
+  document.getElementById("fb-disconnect").addEventListener("click", function () {
+    localStorage.removeItem(TOKEN_KEY);
+    updateConn();
+    setStatus("Token removed from this browser.");
+  });
+
   // ---------- init ----------
   render();
   applyMarks();
+  updateConn();
   if (sessionStorage.getItem(MODE_KEY) === "1") setMode(true);
 })();

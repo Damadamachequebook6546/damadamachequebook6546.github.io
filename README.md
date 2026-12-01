@@ -51,10 +51,26 @@ enter feedback mode (it stays on across pages via sessionStorage, Esc exits):
 - click or right-click any element to attach a note to it,
 - the element gets a numbered outline badge, hover shows a dashed outline,
 - entries (page, CSS path, element snippet, coordinates, note, timestamp) are
-  stored in localStorage and listed in the panel,
-- `Copy JSON` or `Download` exports everything as JSON. Save that file in this
-  repo (e.g. `feedback/portfolio-feedback-YYYY-MM-DD.json`) or paste it in a
-  message, and it becomes the input for the next iteration.
+  buffered in localStorage and listed in the panel.
+
+Entries can then be pushed somewhere checkable, no copy/download needed:
+
+- **Save to repo** commits all unsent entries into `feedback/pending.json` on
+  `main` via the GitHub Contents API (each save triggers a Pages rebuild).
+  It needs a token, entered once in the panel and stored only in that
+  browser's localStorage, never in this repo. Use a fine-grained PAT with
+  only "Contents: read and write" on `balis199/balis199.github.io`:
+  GitHub -> Settings -> Developer settings -> Personal access tokens ->
+  Fine-grained tokens. `Disconnect` removes it from the browser again.
+- **Send as issue** (no token needed) opens a prefilled GitHub issue
+  (label `feedback`) in a new tab; submit it there and it lands in the repo's
+  issue list.
+- `Copy JSON` / `Download` remain as a manual fallback; raw exports can be
+  saved under `feedback/` (e.g. `feedback/portfolio-feedback-YYYY-MM-DD.json`).
+
+Either way the collected feedback is then visible in this repo
+(`feedback/pending.json`, saved exports, or issues labeled `feedback`) and
+becomes the input for the next iteration.
 
 ## Preview locally
 

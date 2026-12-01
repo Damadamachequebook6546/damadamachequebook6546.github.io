@@ -703,6 +703,37 @@ body {
 
 .fb-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
 
+.fb-conn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.7rem;
+}
+
+.fb-token-row { align-items: center; }
+
+#fb-token {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.35rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+#fb-token:focus { outline: 1px solid var(--accent); }
+
+.fb-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  margin-top: 0.6rem;
+  word-break: break-word;
+}
+
 .fb-btn {
   font-family: var(--font-mono);
   font-size: 0.78rem;
