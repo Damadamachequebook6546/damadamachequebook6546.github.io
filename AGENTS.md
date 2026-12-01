@@ -1,4 +1,4 @@
-# AGENTS.md — personal portfolio (balis199.github.io)
+# AGENTS.md - personal portfolio (balis199.github.io)
 
 Repo-specific instructions for building the personal portfolio site in this
 folder. The global `~/.vibe/AGENTS.md` targets the UA-MM-fusion-UAV-detection
@@ -8,9 +8,18 @@ repo and does not apply here.
 
 - Vanilla HTML/CSS/JS only. No build step, no frameworks, no npm.
 - Multi-page site with a fixed left navigation sidebar: `index.html` (landing),
-  `projects.html`, `about.html`, `contact.html`. Shared layout: `<aside>` nav +
-  `<main>` content. All styling in `assets/css/style.css`, all behavior in
-  `assets/js/main.js`, images in `assets/img/`.
+  `projects.html`, `about.html`, `contact.html`, plus one detail page per
+  project (`project-<slug>.html`, linked from the project cards).
+- Shared layout on every page: the `<aside>` sidebar markup is duplicated in
+  each HTML file, keep it identical, and load the scripts at the end of
+  `<body>` in this order: `assets/js/feedback-config.js`,
+  `assets/js/feedback.js`, `assets/js/main.js`.
+- All styling in `assets/css/style.css`; behavior split over
+  `assets/js/main.js` (theme, nav, scroll reveals, project filter, hero
+  canvas/typing) and `assets/js/feedback.js` (feedback overlay); images in
+  `assets/img/`.
+- `feedback/` holds collected feedback: `pending.json` (pushed by feedback
+  mode) and manual exports (`portfolio-feedback-YYYY-MM-DD.json`).
 - On mobile the left nav collapses into a top bar with a hamburger toggle.
 - Design tokens (colors, spacing, type scale) as CSS custom properties at the
   top of `style.css`. Dark theme is the default; light theme via
@@ -23,20 +32,37 @@ repo and does not apply here.
 
 - Real content only, sourced from the CV and internship/thesis documents on
   the Desktop (`CV-Mark-Schuddeboom.pdf`, `Stagerapport KNLTB.pdf`,
-  `Stagerapport_USPC.pdf`, `Thesis 3d bewegingsanalyse bij surfen.docx`).
-- Narrative angle: sport science + data science (surfing thesis, BMX
-  internship, surf coach). Landing hero is a big typographic statement.
-- Project cards: title, one-paragraph description, tech tags, links
-  (GitHub/demo/report), thumbnail in `assets/img/`.
+  `Stagerapport USPC.pdf`, `Thesis 3d bewegingsanalyse bij surfen.docx`).
+- Narrative angle: sport science + data science (surfing thesis, BMX and
+  tennis internships, surf coach, AI/automation at FORWARD.one). Landing hero
+  is a big typographic statement.
+- Project cards: thumbnail, title, one-paragraph description, tech tags,
+  links (GitHub/demo/report). The whole card links to its `project-<slug>.html`
+  detail page (stretched `.card-link`); scaffold the detail page first, fill it
+  with details and pictures later.
 - Keep personal contact details (phone, address) off the site; email, GitHub,
-  LinkedIn only.
+  LinkedIn only (LinkedIn: `https://www.linkedin.com/in/mark-schuddeboom/`).
+
+## Feedback system
+
+- Single on/off switch: `enabled` in `assets/js/feedback-config.js`. When
+  false, no feedback UI ships at all.
+- In feedback mode the owner clicks or right-clicks elements to annotate
+  them. Entries buffer in localStorage, then "Save to repo" commits them to
+  `feedback/pending.json` on main via the GitHub Contents API, or "Send as
+  issue" opens a prefilled issue with label `feedback`.
+- Never commit tokens or secrets. The GitHub token lives only in the
+  browser's localStorage (use a fine-grained PAT with Contents read+write on
+  this repo only).
+- `feedback/pending.json` and issues labeled `feedback` are the input for the
+  next iteration: read them, implement the notes, commit.
 
 ## Workflow
 
 - Preview locally with any static server (e.g. `python -m http.server`) before
   pushing; iterate visually with the browser.
-- Deploy: `git init` here, create the `balis199.github.io` repo on GitHub,
-  push `main`. Pages serves automatically from the repo root.
+- Deploy: push `main` to `origin` (`balis199/balis199.github.io`). Pages
+  serves the repo root automatically and rebuilds on every push.
 - Custom domain later: add a `CNAME` file at the root plus DNS records; no
   restructure needed.
 - Update `README.md` when structure or commands change.

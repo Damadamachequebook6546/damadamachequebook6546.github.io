@@ -1,74 +1,99 @@
-# Portfolio plan — personal github.io site
+# Portfolio plan - personal github.io site
 
-Goal: a personal portfolio on GitHub Pages that presents Mark Schuddeboom's work
-and experience in an interactive, designer-grade way.
+Goal: a personal portfolio on GitHub Pages that presents Mark Schuddeboom's
+work and experience in an interactive, designer-grade way. Live at
+`https://balis199.github.io` (repo `balis199/balis199.github.io`). Repo rules
+and conventions live in `AGENTS.md`; this file tracks content and plan.
 
 ## Decisions (locked in)
 
 - Stack: vanilla HTML/CSS/JS, no build step (full control for custom
   interactivity, zero friction on GitHub Pages)
-- Content: curated top 4-6 projects, not everything
-- URL: start at `https://balis199.github.io`; repo structured so a
-  custom domain later is just a `CNAME` file + DNS record
-- Style: dark, between "designer" and "dev aesthetic" — strong typography,
+- Content: curated 6 projects, each with a card on `projects.html` and its
+  own detail page `project-<slug>.html`
+- URL: `https://balis199.github.io`; repo structured so a custom domain later
+  is just a `CNAME` file + DNS record
+- Style: dark, between "designer" and "dev aesthetic" - strong typography,
   refined spacing, subtle motion
 
-## Proposed structure
+## Current structure
 
 ```
 Portfolio/
-├── index.html            single-page site: hero, projects, experience, skills, contact
+├── index.html            landing: hero (canvas + typing tagline), selected work, quick facts
+├── projects.html         filterable grid of 6 project cards, each links to its detail page
+├── project-*.html        one detail page per project (uav, surf, knltb, bmx, aml, abm)
+├── about.html            bio, experience timeline, education, skills
+├── contact.html          email, GitHub, LinkedIn
 ├── assets/
-│   ├── css/style.css     design tokens (CSS custom properties), dark/light themes, responsive
-│   ├── js/main.js        nav highlighting, theme toggle, scroll reveals, project filter
-│   └── img/              portrait, project thumbnails, favicon, og-image
+│   ├── css/style.css         design tokens (CSS custom properties), dark/light themes, responsive
+│   ├── js/feedback-config.js single on/off switch for the feedback system
+│   ├── js/feedback.js        feedback overlay (annotate elements, save to repo / send as issue)
+│   ├── js/main.js            nav, theme toggle, scroll reveals, project filter, hero canvas/typing
+│   └── img/                  favicon, per-project SVG thumbnails, og-image
+├── feedback/             collected feedback (pending.json pushed by feedback mode, manual exports)
 ├── PLAN.md               this file
 └── README.md             how to update content and deploy
 ```
 
 ## Content (sourced from CV + local repos)
 
-- Hero: name, tagline, portrait, short bio (MSc Data Science student, background
-  in architecture and human movement science, surf coach)
-- Projects (curated 6, each: description, tech tags, links, thumbnail):
-  1. UA-MM-fusion UAV detection (MSc thesis) — multimodal RGB-T fusion pipeline
-  2. Bachelor thesis: 3D motion analysis of surfing — validating Xsens MVN IMU
-     data against an Optitrack marker system on land, then a proof of concept
+- Hero: name, tagline, short bio (MSc Data Science student, backgrounds in
+  architecture and human movement science, AI/automation engineer at
+  FORWARD.one, surf coach in Scheveningen, Zandvoort and the Rotterdam
+  wavepool)
+- Projects (6, each: description, tech tags, links, thumbnail, detail page):
+  1. UA-MM-fusion UAV detection (MSc thesis) - uncertainty-aware multimodal
+     fusion for UAV detection with RGB, radar, lidar and sound
+  2. Bachelor thesis: 3D motion analysis of surfing - validating Xsens MVN IMU
+     data against an OptiTrack marker system on land, then a proof of concept
      in a wavepool; one of the first fully 3D analyses of surfing
-  3. KNLTB internship — `intensitydata` Python package turning raw Hawkeye
+  3. KNLTB internship - `intensitydata` Python package turning raw Hawkeye
      JSON into workload/intensity metrics for a tennis dashboard (SQL)
-  4. USPC internship — 3D motion tracking of elite BMX riders (IMU + high-speed
+  4. USPC internship - 3D motion tracking of elite BMX riders (IMU + high-speed
      video) with a dashboard comparing two runs
-  5. Applied machine learning — group project / finetuned models
-  6. Agent-based modeling — Epstein & Axtell style project with notebooks
-  (Big data course project held in reserve if a slot opens up)
-- Experience timeline: KNLTB Python developer (Hawkeye data package), USPC
-  3D motion researcher (BMX), teaching assistant (THUAS, MATLAB to Python lab
-  migration), independent surfcoach, surfschool manager, data entry NOC*NSF
-- Education: MSc Data Science (in progress), BSc Human Movement Science,
-  BSc Architecture TU Delft, VWO
+  5. Applied machine learning - group project, finetuned ResNet models
+  6. Agent-based modeling - Schelling + Epstein & Axtell style football riot
+     model with a logit decision game
+- Experience timeline (ordered by end date, current roles on top):
+  independent surf coach (ZZP), AI/automation engineer at FORWARD.one,
+  Python developer internship at KNLTB, teaching assistant (THUAS, MATLAB to
+  Python lab migration), 3D motion research internship at USPC, data entry
+  NOC*NSF, surfschool manager
+- Education: MSc Data Science (in progress), BSc Human Movement Science THUAS
+  (the KNLTB and USPC internships were part of this study), BSc Architecture
+  TU Delft, VWO
 - Skills: Python, SQL, R, ML, data visualization, dashboard building
-- Contact: email, GitHub, LinkedIn
+- Contact: open to full-time roles, especially companies combining sensors and
+  AI or high-profile agentic AI companies (caveat: still finishing the MSc
+  thesis); links: email, GitHub, LinkedIn
 
-## Interactivity checklist
+## Interactivity (implemented)
 
-- Sticky nav with active-section highlight and smooth scrolling
-- Scroll-reveal animations via IntersectionObserver (respects prefers-reduced-motion)
+- Sticky left nav with active-page highlight and smooth scrolling; mobile top
+  bar with hamburger toggle
+- Scroll-reveal animations via IntersectionObserver (respects
+  prefers-reduced-motion)
 - Dark/light theme toggle persisted in localStorage
-- Filterable project grid (filter by topic/tech)
-- Card hover effects; one signature element in the hero (animated gradient /
-  canvas backdrop + typing tagline)
-- Fully responsive, mobile nav
+- Filterable project grid (filter by topic)
+- Card hover effects; whole card links to the project detail page
+- Hero signature element: animated canvas gradient + typing tagline
+- Feedback mode: single switch in `assets/js/feedback-config.js`; click or
+  right-click elements to annotate; entries push to `feedback/pending.json`
+  (Contents API, token stored in localStorage only) or a prefilled issue
+  labeled `feedback`
 
-## Build & deploy steps
+## Build & deploy
 
-1. Scaffold files locally; preview with a local static server
-2. `git init`, commit; create `<username>.github.io` repo on GitHub and push
-   (Pages is automatic for that repo name; otherwise enable Pages on main/root)
-3. Verify the live URL, check mobile rendering
-4. Custom domain later: add `CNAME` + point DNS, no restructure needed
+1. Done: repo created, Pages serves main/root automatically at
+   `https://balis199.github.io`
+2. Iterate: preview with `python -m http.server`, then `git push origin main`
+   (Pages rebuilds on every push)
+3. Custom domain later: add `CNAME` + point DNS, no restructure needed
 
 ## Open items
 
-- Final sign-off on the 6-project curation above and portrait photo choice
-- LinkedIn URL for the contact section
+- Fill the 6 project detail pages with actual details, figures and pictures
+- Portrait photo for the hero (currently pure typography)
+- Set `enabled: false` in `assets/js/feedback-config.js` before sharing the
+  site broadly, so no feedback UI ships

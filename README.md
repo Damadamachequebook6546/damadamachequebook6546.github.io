@@ -1,7 +1,8 @@
 # balis199.github.io
 
 Personal portfolio of Mark Schuddeboom, served by GitHub Pages at
-<https://balis199.github.io>.
+<https://balis199.github.io>. Repo rules and conventions live in `AGENTS.md`;
+`PLAN.md` tracks content and open items.
 
 Vanilla HTML/CSS/JS, no build step. Dark theme by default with a light theme
 toggle (persisted in localStorage).
