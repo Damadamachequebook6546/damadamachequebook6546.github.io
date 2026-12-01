@@ -14,9 +14,11 @@ toggle (persisted in localStorage).
 ├── about.html            bio, experience timeline, education, skills
 ├── contact.html          email, GitHub, LinkedIn
 ├── assets/
-│   ├── css/style.css     design tokens (CSS custom properties) + all component styles
-│   ├── js/main.js        theme toggle, mobile nav, scroll reveals, project filter, hero canvas/typing
-│   └── img/              favicon, per-project SVG thumbnails, og-image
+│   ├── css/style.css         design tokens (CSS custom properties) + all component styles
+│   ├── js/feedback-config.js SINGLE on/off switch for the feedback system (enabled: true/false)
+│   ├── js/feedback.js        feedback overlay (only runs when the config enables it)
+│   ├── js/main.js            theme toggle, mobile nav, scroll reveals, project filter, hero canvas/typing
+│   └── img/                  favicon, per-project SVG thumbnails, og-image
 ├── PLAN.md               content plan and open items
 └── README.md             this file
 ```
@@ -31,6 +33,23 @@ toggle (persisted in localStorage).
 - Colors, spacing and type live as CSS custom properties at the top of
   `assets/css/style.css`; the light theme is the `[data-theme="light"]` block.
 - New images go in `assets/img/`.
+
+## Feedback mode (for iterating on the design)
+
+The site has a built-in feedback overlay, controlled by one setting:
+`window.FEEDBACK_CONFIG.enabled` in `assets/js/feedback-config.js`.
+Set it to `false` to ship the site without any feedback UI.
+
+When enabled, an `FB` button appears bottom-right on every page. Click it to
+enter feedback mode (it stays on across pages via sessionStorage, Esc exits):
+
+- click or right-click any element to attach a note to it,
+- the element gets a numbered outline badge, hover shows a dashed outline,
+- entries (page, CSS path, element snippet, coordinates, note, timestamp) are
+  stored in localStorage and listed in the panel,
+- `Copy JSON` or `Download` exports everything as JSON. Save that file in this
+  repo (e.g. `feedback/portfolio-feedback-YYYY-MM-DD.json`) or paste it in a
+  message, and it becomes the input for the next iteration.
 
 ## Preview locally
 
