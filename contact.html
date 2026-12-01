@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact — Mark Schuddeboom</title>
-  <meta name="description" content="Portfolio of Mark Schuddeboom, data scientist with a sport science background.">
+  <meta name="color-scheme" content="dark light">
+  <title>Contact | Mark Schuddeboom</title>
+  <meta name="description" content="Contact Mark Schuddeboom: email, GitHub and LinkedIn. Open to thesis and internship collaborations and freelance data work.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -26,14 +30,40 @@
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">◐</button>
       <div class="socials">
         <a href="https://github.com/balis199" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+        <a href="https://www.linkedin.com/in/mark-schuddeboom/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
         <a href="mailto:schuddeboom@hotmail.nl" aria-label="Email">@</a>
       </div>
     </div>
   </aside>
 
   <main class="main">
-    <h1 class="giant">Contact</h1>
-    <p class="muted">Placeholder page, coming soon.</p>
+    <header class="page-head">
+      <h1 class="giant reveal">Contact</h1>
+      <p class="reveal">I am open to thesis and internship collaborations, freelance data work, and anything at the intersection of sport and data. Email is the fastest way to reach me.</p>
+    </header>
+
+    <section class="section">
+      <div class="contact-cards">
+        <a class="contact-card reveal" href="mailto:schuddeboom@hotmail.nl">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">schuddeboom@hotmail.nl</div>
+        </a>
+        <a class="contact-card reveal" href="https://github.com/balis199" target="_blank" rel="noopener">
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">github.com/balis199</div>
+        </a>
+        <a class="contact-card reveal" href="https://www.linkedin.com/in/mark-schuddeboom/" target="_blank" rel="noopener">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/mark-schuddeboom</div>
+        </a>
+      </div>
+      <p class="contact-note reveal">Based in Haarlem, Netherlands. I usually reply within a day or two.</p>
+    </section>
+
+    <footer class="footer">
+      <span>MS. | built with vanilla HTML/CSS/JS</span>
+      <span><a href="https://github.com/balis199/balis199.github.io" target="_blank" rel="noopener">source</a> | <span id="year"></span></span>
+    </footer>
   </main>
 
   <script src="assets/js/main.js"></script>

@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects — Mark Schuddeboom</title>
-  <meta name="description" content="Portfolio of Mark Schuddeboom, data scientist with a sport science background.">
+  <meta name="color-scheme" content="dark light">
+  <title>Projects | Mark Schuddeboom</title>
+  <meta name="description" content="Selected projects by Mark Schuddeboom: UAV detection, 3D surf motion analysis, tennis intensity data, BMX motion tracking, applied ML and agent-based modeling.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -26,14 +30,94 @@
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">◐</button>
       <div class="socials">
         <a href="https://github.com/balis199" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+        <a href="https://www.linkedin.com/in/mark-schuddeboom/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
         <a href="mailto:schuddeboom@hotmail.nl" aria-label="Email">@</a>
       </div>
     </div>
   </aside>
 
   <main class="main">
-    <h1 class="giant">Projects</h1>
-    <p class="muted">Placeholder page, coming soon.</p>
+    <header class="page-head">
+      <h1 class="giant reveal">Projects</h1>
+      <p class="reveal">A curated selection of six projects from my MSc thesis, internships and coursework: computer vision, sport motion capture, data engineering and simulation.</p>
+    </header>
+
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="ml">ML &amp; CV</button>
+      <button class="filter-btn" data-filter="sport">Sport &amp; motion</button>
+      <button class="filter-btn" data-filter="data">Data &amp; dashboards</button>
+      <button class="filter-btn" data-filter="sim">Simulation</button>
+    </div>
+
+    <div class="card-grid" id="project-grid">
+      <article class="card project-card reveal" data-categories="ml">
+        <a class="card-thumb" href="https://github.com/balis199/UA-MM-fusion-UAV-detection" target="_blank" rel="noopener" aria-label="UA-MM-fusion UAV detection on GitHub">
+          <img src="assets/img/uav.svg" alt="" loading="lazy">
+        </a>
+        <div class="card-body">
+          <h3 class="card-title">UA-MM-fusion UAV detection</h3>
+          <p class="card-desc">MSc thesis on uncertainty-aware multimodal fusion for UAV detection in adverse and out-of-distribution conditions. Built the data pipeline for the Anti-UAV RGB-T dataset: video to per-frame PNGs, a SQLite index mapping frames to ground-truth boxes and condition tags, and a PyTorch Dataset yielding aligned RGB-T pairs. First model experiments with YOLOv5 and UNet feature extraction.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">RGB-T fusion</span><span class="tag">SQLite</span><span class="tag">YOLO</span></div>
+          <div class="card-links"><a href="https://github.com/balis199/UA-MM-fusion-UAV-detection" target="_blank" rel="noopener">GitHub -></a></div>
+        </div>
+      </article>
+
+      <article class="card project-card reveal" data-categories="sport">
+        <div class="card-thumb"><img src="assets/img/surf.svg" alt="" loading="lazy"></div>
+        <div class="card-body">
+          <h3 class="card-title">3D motion analysis of surfing</h3>
+          <p class="card-desc">BSc thesis in Human Movement Sciences: one of the first fully 3D analyses of surfing. Validated Xsens MVN IMU data against an OptiTrack passive marker system on land, then built a proof of concept in a wavepool for repeatable, realistic 3D surf data for coaches and scientists.</p>
+          <div class="tags"><span class="tag">Xsens MVN</span><span class="tag">OptiTrack</span><span class="tag">IMU</span><span class="tag">3D motion capture</span></div>
+          <div class="card-links"><span class="card-note">BSc thesis report</span></div>
+        </div>
+      </article>
+
+      <article class="card project-card reveal" data-categories="data">
+        <div class="card-thumb"><img src="assets/img/tennis.svg" alt="" loading="lazy"></div>
+        <div class="card-body">
+          <h3 class="card-title">intensitydata (KNLTB)</h3>
+          <p class="card-desc">Internship at the Royal Dutch Tennis Federation: the intensitydata Python package, which filters and computes intensity parameters (distance covered, sprint speed, shot count and more) from raw Hawkeye match JSON into a SQL structure feeding a coach dashboard.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SQL</span><span class="tag">Dashboard</span></div>
+          <div class="card-links"><span class="card-note">Internship report (KNLTB)</span></div>
+        </div>
+      </article>
+
+      <article class="card project-card reveal" data-categories="sport">
+        <div class="card-thumb"><img src="assets/img/bmx.svg" alt="" loading="lazy"></div>
+        <div class="card-body">
+          <h3 class="card-title">BMX frontflip analysis (USPC)</h3>
+          <p class="card-desc">Internship at the Urban Sport Performance Center, Eindhoven: which Movella DOT IMU variables influence jump height during a BMX frontflip? Combined IMU data with high-speed video in a Python analysis tool and a dashboard to compare two runs.</p>
+          <div class="tags"><span class="tag">Movella DOT</span><span class="tag">IMU</span><span class="tag">High-speed video</span><span class="tag">Python</span></div>
+          <div class="card-links"><span class="card-note">Internship report (USPC)</span></div>
+        </div>
+      </article>
+
+      <article class="card project-card reveal" data-categories="ml">
+        <div class="card-thumb"><img src="assets/img/ml.svg" alt="" loading="lazy"></div>
+        <div class="card-body">
+          <h3 class="card-title">Feathers in Focus (Applied ML)</h3>
+          <p class="card-desc">Group project for the Applied Machine Learning course (UvA): fine-tuned ResNet models for bird-species image classification, experimenting with data augmentation, class imbalance handling and model disagreement analysis.</p>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">ResNet</span><span class="tag">Image classification</span><span class="tag">Augmentation</span></div>
+          <div class="card-links"><span class="card-note">Course group project</span></div>
+        </div>
+      </article>
+
+      <article class="card project-card reveal" data-categories="sim">
+        <div class="card-thumb"><img src="assets/img/abm.svg" alt="" loading="lazy"></div>
+        <div class="card-body">
+          <h3 class="card-title">Football riots: agent-based modeling</h3>
+          <p class="card-desc">Group project for the Agent-Based Modelling course (UvA): extended the classic Schelling and Epstein &amp; Axtell models with a logit-based decision game to find which interventions best mitigate football riots, with Sobol sensitivity analysis and large-scale simulation runs.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">ABM</span><span class="tag">Schelling / Epstein</span><span class="tag">Sobol analysis</span></div>
+          <div class="card-links"><span class="card-note">Course group project</span></div>
+        </div>
+      </article>
+    </div>
+
+    <footer class="footer">
+      <span>MS. | built with vanilla HTML/CSS/JS</span>
+      <span><a href="https://github.com/balis199/balis199.github.io" target="_blank" rel="noopener">source</a> | <span id="year"></span></span>
+    </footer>
   </main>
 
   <script src="assets/js/main.js"></script>

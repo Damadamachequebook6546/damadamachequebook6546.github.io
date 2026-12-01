@@ -1,3 +1,6 @@
+// Shared behavior for all pages: theme, nav, reveals, and page-specific widgets.
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 // Theme toggle, persisted in localStorage
 const themeToggle = document.getElementById("theme-toggle");
 const root = document.documentElement;
@@ -20,8 +23,132 @@ navToggle.addEventListener("click", () => {
   navToggle.setAttribute("aria-expanded", String(open));
 });
 
+// Close the mobile nav after picking a page
+nav.querySelectorAll(".nav-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
 // Highlight the current page in the nav
 const current = location.pathname.split("/").pop() || "index.html";
 document.querySelectorAll(".nav-link").forEach((link) => {
   if (link.getAttribute("href") === current) link.classList.add("active");
 });
+
+// Scroll reveal via IntersectionObserver
+const revealEls = document.querySelectorAll(".reveal");
+if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+  revealEls.forEach((el) => el.classList.add("visible"));
+} else {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealEls.forEach((el) => io.observe(el));
+}
+
+// Typing tagline in the hero (static first phrase when motion is reduced)
+const taglineEl = document.getElementById("tagline");
+if (taglineEl) {
+  const phrases = [
+    "MSc Data Science student.",
+    "sport scientist by training.",
+    "3D motion analyst.",
+    "Python developer.",
+    "surf coach in Scheveningen.",
+  ];
+  if (prefersReducedMotion) {
+    taglineEl.textContent = phrases[0];
+  } else {
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const type = () => {
+      const phrase = phrases[phraseIndex];
+      taglineEl.textContent = phrase.slice(0, charIndex);
+      let delay = deleting ? 35 : 70;
+      if (!deleting && charIndex === phrase.length) {
+        delay = 1600;
+        deleting = true;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        delay = 250;
+      }
+      charIndex += deleting ? -1 : 1;
+      setTimeout(type, delay);
+    };
+    type();
+  }
+}
+
+// Animated gradient backdrop in the hero
+const heroCanvas = document.getElementById("hero-canvas");
+if (heroCanvas && !prefersReducedMotion) {
+  const ctx = heroCanvas.getContext("2d");
+  const blobs = [
+    { x: 0.22, y: 0.28, r: 0.5, c: "204,255,0", speed: 0.00045 },
+    { x: 0.82, y: 0.72, r: 0.55, c: "96,120,255", speed: 0.00032 },
+    { x: 0.62, y: 0.18, r: 0.4, c: "0,210,190", speed: 0.00038 },
+  ];
+  let w = 0;
+  let h = 0;
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = heroCanvas.clientWidth;
+    h = heroCanvas.clientHeight;
+    heroCanvas.width = w * dpr;
+    heroCanvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener("resize", resize);
+  let t = 0;
+  const frame = () => {
+    t += 1;
+    ctx.clearRect(0, 0, w, h);
+    for (const b of blobs) {
+      const x = (b.x + Math.sin(t * b.speed + b.y * 9) * 0.14) * w;
+      const y = (b.y + Math.cos(t * b.speed * 0.8 + b.x * 9) * 0.14) * h;
+      const radius = b.r * Math.max(w, h);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      g.addColorStop(0, `rgba(${b.c}, 0.16)`);
+      g.addColorStop(1, `rgba(${b.c}, 0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+// Project filter on projects.html
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+if (filterButtons.length > 0) {
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+      projectCards.forEach((card) => {
+        const categories = (card.dataset.categories || "").split(" ");
+        const show = filter === "all" || categories.includes(filter);
+        card.classList.toggle("hidden", !show);
+      });
+    });
+  });
+}
+
+// Footer year
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = String(new Date().getFullYear());

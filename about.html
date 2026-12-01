@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Mark Schuddeboom</title>
-  <meta name="description" content="Portfolio of Mark Schuddeboom, data scientist with a sport science background.">
+  <meta name="color-scheme" content="dark light">
+  <title>About | Mark Schuddeboom</title>
+  <meta name="description" content="About Mark Schuddeboom: MSc Data Science student with a background in architecture and human movement science, surf coach, experience at KNLTB and USPC.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -26,14 +30,130 @@
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme">◐</button>
       <div class="socials">
         <a href="https://github.com/balis199" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+        <a href="https://www.linkedin.com/in/mark-schuddeboom/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
         <a href="mailto:schuddeboom@hotmail.nl" aria-label="Email">@</a>
       </div>
     </div>
   </aside>
 
   <main class="main">
-    <h1 class="giant">About</h1>
-    <p class="muted">Placeholder page, coming soon.</p>
+    <header class="page-head">
+      <h1 class="giant reveal">About</h1>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title reveal"><span class="section-index">01</span>Bio</h2>
+      <div class="bio reveal">
+        <p>I started at <strong>TU Delft</strong>, where I did a BSc in Architecture and the built environment. Designing buildings taught me to think in systems, but I kept coming back to the human side of it: how people actually move through space.</p>
+        <p>That curiosity led me to a <strong>BSc in Human Movement Sciences</strong> at THUAS in The Hague, where I specialized in 3D motion analysis. For my bachelor thesis I validated Xsens MVN IMU data against an OptiTrack marker system and ran a proof of concept in a wavepool: one of the first fully 3D analyses of surfing.</p>
+        <p>Alongside my studies I have been an <strong>independent surf coach</strong> in Scheveningen since 2020, and I ran a surfschool there in 2021. Coaching and science reinforce each other: both are about reading movement and turning it into feedback.</p>
+        <p>Today I am an <strong>MSc Data Science student at the University of Amsterdam</strong>, combining that sport science background with machine learning and data engineering. My thesis project is on multimodal RGB-T fusion for UAV detection, and through internships at <strong>KNLTB</strong> and <strong>USPC</strong> I have built Python packages and dashboards on real athlete data.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title reveal"><span class="section-index">02</span>Experience</h2>
+      <ul class="timeline">
+        <li class="reveal">
+          <span class="tl-period">Sep 2024 - present</span>
+          <div class="tl-role">Python Developer</div>
+          <div class="tl-org">KNLTB, Amstelveen</div>
+          <p class="tl-desc">Building intensitydata, a Python package that transforms raw Hawkeye match JSON into workload and intensity metrics for a SQL dashboard.</p>
+        </li>
+        <li class="reveal">
+          <span class="tl-period">Jan 2024 - Jan 2025</span>
+          <div class="tl-role">Teaching Assistant</div>
+          <div class="tl-org">The Hague University of Applied Sciences</div>
+          <p class="tl-desc">Assistant management of the movement science lab, mainly responsible for migrating the labs from MATLAB to Python.</p>
+        </li>
+        <li class="reveal">
+          <span class="tl-period">Nov 2023 - Feb 2024</span>
+          <div class="tl-role">3D Motion Research Intern</div>
+          <div class="tl-org">Urban Sport Performance Center, Eindhoven</div>
+          <p class="tl-desc">3D motion tracking of elite BMX riders with Movella DOT IMUs and high-speed video; result was a Python dashboard comparing two runs.</p>
+        </li>
+        <li class="reveal">
+          <span class="tl-period">Mar 2023 - Apr 2023</span>
+          <div class="tl-role">Data Entry</div>
+          <div class="tl-org">NOC*NSF, Papendal</div>
+        </li>
+        <li class="reveal">
+          <span class="tl-period">May 2021 - Sep 2021</span>
+          <div class="tl-role">Surfschool Manager</div>
+          <div class="tl-org">The Shore, Scheveningen</div>
+        </li>
+        <li class="reveal">
+          <span class="tl-period">Jun 2020 - present</span>
+          <div class="tl-role">Independent Surf Coach (ZZP)</div>
+          <div class="tl-org">Schuddeboom Surfcoaching, Scheveningen</div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title reveal"><span class="section-index">03</span>Education</h2>
+      <ul class="edu-list">
+        <li class="reveal">
+          <span class="tl-period">2025 - present</span>
+          <div class="tl-role">MSc Data Science (in progress)</div>
+          <div class="tl-org">University of Amsterdam</div>
+        </li>
+        <li class="reveal">
+          <span class="tl-period">2021 - 2025</span>
+          <div class="tl-role">BSc Health Technology: Human Movement Sciences</div>
+          <div class="tl-org">The Hague University of Applied Sciences</div>
+        </li>
+        <li class="reveal">
+          <span class="tl-period">2018 - 2021</span>
+          <div class="tl-role">BSc Architecture and the Built Environment</div>
+          <div class="tl-org">TU Delft</div>
+        </li>
+        <li class="reveal">
+          <span class="tl-period">2012 - 2018</span>
+          <div class="tl-role">VWO</div>
+          <div class="tl-org">Libanon Lyceum, Rotterdam</div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title reveal"><span class="section-index">04</span>Skills</h2>
+      <div class="reveal">
+        <div class="skill-group">
+          <h3>Data &amp; code</h3>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">R</span>
+            <span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">pandas</span>
+            <span class="chip">Git</span><span class="chip">MATLAB</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Data products</h3>
+          <div class="chips">
+            <span class="chip">Machine learning</span><span class="chip">Data visualization</span>
+            <span class="chip">Dashboard building</span><span class="chip">Data pipelines</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Design (architecture background)</h3>
+          <div class="chips">
+            <span class="chip">SolidWorks</span><span class="chip">Rhino</span>
+            <span class="chip">Illustrator</span><span class="chip">InDesign</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="chips">
+            <span class="chip">Dutch (native)</span><span class="chip">English (C2)</span><span class="chip">French</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>MS. | built with vanilla HTML/CSS/JS</span>
+      <span><a href="https://github.com/balis199/balis199.github.io" target="_blank" rel="noopener">source</a> | <span id="year"></span></span>
+    </footer>
   </main>
 
   <script src="assets/js/main.js"></script>
