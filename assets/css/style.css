@@ -268,11 +268,28 @@ body {
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
+.card { position: relative; }
+
 .card:hover {
   transform: translateY(-4px);
   border-color: var(--accent);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
+
+/* Whole card links to its project page; external links stay clickable above it */
+.card-link { color: inherit; text-decoration: none; }
+
+.card-link:hover { color: var(--accent); }
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.card-links a,
+.card-links .card-note { position: relative; z-index: 1; }
 
 [data-theme="light"] .card:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12); }
 
@@ -492,6 +509,17 @@ body {
   color: var(--accent);
   margin-top: 0.4rem;
   word-break: break-all;
+}
+
+.contact-value.nowrap { white-space: nowrap; }
+
+/* Project detail pages */
+.project-hero-img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1.6rem;
 }
 
 .contact-note { color: var(--muted); max-width: 60ch; margin-top: 1.6rem; }

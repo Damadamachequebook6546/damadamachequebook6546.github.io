@@ -10,9 +10,12 @@ toggle (persisted in localStorage).
 
 ```
 ├── index.html            landing: hero (canvas backdrop + typing tagline), selected work, quick facts
-├── projects.html         filterable grid of 6 curated projects
+├── projects.html         filterable grid of 6 curated projects, each card links to its detail page
+├── project-*.html        one detail page per project (project-uav, -surf, -knltb, -bmx, -aml, -abm),
+│                         scaffolded with summary + thumbnail, to be filled with details and pictures
 ├── about.html            bio, experience timeline, education, skills
 ├── contact.html          email, GitHub, LinkedIn
+├── feedback/             saved feedback exports (JSON) from feedback mode, input for the next iteration
 ├── assets/
 │   ├── css/style.css         design tokens (CSS custom properties) + all component styles
 │   ├── js/feedback-config.js SINGLE on/off switch for the feedback system (enabled: true/false)
@@ -29,7 +32,9 @@ toggle (persisted in localStorage).
   it identical across the four files.
 - Projects live as `<article class="card project-card" data-categories="...">`
   in `projects.html`. Categories feed the filter buttons (`all`, `ml`,
-  `sport`, `data`, `sim`).
+  `sport`, `data`, `sim`). Each card links (whole card, via `.card-link`) to
+  its detail page `project-<slug>.html`; add a new project by adding a card
+  plus a detail page and linking them.
 - Colors, spacing and type live as CSS custom properties at the top of
   `assets/css/style.css`; the light theme is the `[data-theme="light"]` block.
 - New images go in `assets/img/`.

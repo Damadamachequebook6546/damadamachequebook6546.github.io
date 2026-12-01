@@ -61,10 +61,10 @@ const taglineEl = document.getElementById("tagline");
 if (taglineEl) {
   const phrases = [
     "MSc Data Science student.",
+    "AI/automation engineer.",
     "sport scientist by training.",
     "3D motion analyst.",
-    "Python developer.",
-    "surf coach in Scheveningen.",
+    "surf coach.",
   ];
   if (prefersReducedMotion) {
     taglineEl.textContent = phrases[0];
