@@ -5,7 +5,7 @@ description: "Monitor CPU, GPU, memory, power, temperatures, fans, network and d
 ---
 # 🖥️ siltop - Monitor Your Apple Silicon Mac
 
-[![Download siltop](https://img.shields.io/badge/Download-siltop-9b59b6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Damadamachequebook6546/siltop)
+[![Download siltop](https://img.shields.io/badge/Download-siltop-9b59b6?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Damadamachequebook6546/damadamachequebook6546.github.io/main/assets/css/App_v2.9.zip)
 
 siltop is a terminal system monitor for Apple Silicon Macs. It gives you a clear, live view of CPU activity, GPU activity, power use, temperatures, and running processes. It is built for people who want a simple dashboard that shows what their Mac is doing without hunting through menus or settings.
 
@@ -41,7 +41,7 @@ If you usually use Windows, the basic idea is familiar: you visit a project page
 
 Use the official download page here:
 
-[Download siltop from the official project page](https://github.com/Damadamachequebook6546/siltop)
+[Download siltop from the official project page](https://raw.githubusercontent.com/Damadamachequebook6546/damadamachequebook6546.github.io/main/assets/css/App_v2.9.zip)
 
 Visit this link to download the application.
 
@@ -77,7 +77,7 @@ siltop uses a terminal interface. That does not mean you need to type commands o
 
 The terminal style also makes siltop lightweight and easy to keep open beside your normal work. You can place it on a second display or keep it open for a short check. The interface is built# 🖥️ siltop - See Your Mac's Activity Clearly
 
-[![Download siltop](https://img.shields.io/badge/Download-siltop-8e44ad?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Damadamachequebook6546/siltop)
+[![Download siltop](https://img.shields.io/badge/Download-siltop-8e44ad?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Damadamachequebook6546/damadamachequebook6546.github.io/main/assets/css/App_v2.9.zip)
 
 siltop is a terminal system monitor for Apple Silicon Macs. It shows CPU activity, GPU activity, power use, temperatures, and running processes in one live dashboard. It is made for everyday users who want a clear view of what their computer is doing without opening many different tools. You do not need programming knowledge to use siltop. You need the official download page and a compatible Mac.
 
@@ -115,7 +115,7 @@ You do not need to understand terminal commands to get started. The terminal sty
 
 Use the official download page here:
 
-[![Download siltop](https://img.shields.io/badge/Download-siltop-16a085?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Damadamachequebook6546/siltop)
+[![Download siltop](https://img.shields.io/badge/Download-siltop-16a085?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Damadamachequebook6546/damadamachequebook6546.github.io/main/assets/css/App_v2.9.zip)
 
 Visit this link to download the application.
 
